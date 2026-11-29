@@ -1,10 +1,25 @@
+from enum import StrEnum
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
+
+
+class InternetMode(StrEnum):
+    FULLY_OFFLINE = "fully_offline"
+    PER_REQUEST = "per_request"
+    RESTRICTED = "restricted"
+    TIME_LIMITED = "time_limited"
+
+
+class SupportedLanguage(StrEnum):
+    PERSIAN = "fa"
+    ENGLISH = "en"
+    FRENCH = "fr"
+    SPANISH = "es"
 
 
 class Settings(BaseSettings):
@@ -13,6 +28,7 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore",
+        validate_default=True,
     )
 
     app_name: str = "NOVA"
@@ -26,8 +42,22 @@ class Settings(BaseSettings):
     )
 
     log_level: str = "INFO"
-    internet_mode: str = "per_request"
-    default_language: str = "fa"
+    internet_mode: InternetMode = InternetMode.PER_REQUEST
+    default_language: SupportedLanguage = SupportedLanguage.PERSIAN
+
+    @field_validator("log_level")
+    @classmethod
+    def validate_log_level(cls, value: str) -> str:
+        allowed_levels = {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}
+        normalized = value.upper()
+
+        if normalized not in allowed_levels:
+            raise ValueError(
+                f"Invalid log level: {value}. "
+                f"Allowed values: {', '.join(sorted(allowed_levels))}"
+            )
+
+        return normalized
 
 
 @lru_cache
