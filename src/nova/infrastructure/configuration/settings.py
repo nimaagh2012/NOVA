@@ -2,7 +2,7 @@ from enum import StrEnum
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
@@ -39,6 +39,11 @@ class Settings(BaseSettings):
     data_directory: Path = Field(
         default=PROJECT_ROOT / "data",
         validation_alias="NOVA_DATA_DIRECTORY",
+    )
+
+    database_url: SecretStr | None = Field(
+        default=None,
+        validation_alias="NOVA_DATABASE_URL",
     )
 
     log_level: str = "INFO"

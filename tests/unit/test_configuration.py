@@ -88,3 +88,24 @@ def test_supported_languages(language: str) -> None:
 def test_unsupported_language_is_rejected() -> None:
     with pytest.raises(ValidationError):
         Settings(default_language="de")
+
+
+def test_database_url_defaults_to_none() -> None:
+    settings = Settings(_env_file=None)
+
+    assert settings.database_url is None
+
+
+def test_database_url_is_loaded_as_secret() -> None:
+    from pydantic import SecretStr
+
+    settings = Settings(
+        _env_file=None,
+        NOVA_DATABASE_URL="postgresql+psycopg://nova:secret@localhost:5432/nova",
+    )
+
+    assert isinstance(settings.database_url, SecretStr)
+    assert "secret" not in str(settings.database_url)
+    assert settings.database_url.get_secret_value() == (
+        "postgresql+psycopg://nova:secret@localhost:5432/nova"
+    )

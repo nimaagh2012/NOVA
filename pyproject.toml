@@ -9,7 +9,11 @@ description = "Advanced Modular AI Desktop Assistant"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.20.1",
+    "pgvector>=0.5.1",
+    "psycopg[binary]>=3.3.9",
     "pydantic-settings>=2.16.3",
+    "sqlalchemy>=2.1.9",
 ]
 
 [tool.setuptools]
