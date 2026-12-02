@@ -2,191 +2,193 @@
 
 **Advanced Modular AI Desktop Assistant**
 
-NOVA is an offline-first, multilingual, voice-first AI desktop assistant designed to understand natural language, plan complex tasks, coordinate specialized AI models, interact with authorized system tools, evaluate results, and continuously adapt to its user.
+NOVA is an offline-first, multilingual, voice-first AI desktop assistant designed to provide intelligent, secure, and personalized desktop interaction.
 
 NOVA aims to become a modular and extensible AI platform that combines intelligent orchestration, local machine learning, persistent memory, secure system integration, and a polished cross-platform desktop experience.
 
 > **Project Status:** Early Development
-> **Current Development Phase:** Phase 3 — Database and Infrastructure Expansion
+> **Last Completed Phase:** Phase 3 — Database and Infrastructure Expansion
+> **Next Development Phase:** Phase 4 — AI Model Runtime
+> **Current Development Status:** Phase 4 has not started.
 
 ---
 
 ## Vision
 
-The long-term vision of NOVA is to build an intelligent desktop assistant that goes beyond conventional conversational AI.
+NOVA is designed to be more than a conventional voice assistant.
 
-NOVA is designed to:
+Its long-term goal is to provide an intelligent desktop environment capable of understanding natural language, planning complex tasks, learning application workflows, interacting with the operating system, and continuously adapting to the user's needs.
 
-- Understand spoken natural language.
-- Support multiple languages through a unified processing pipeline.
-- Decompose complex requests into manageable tasks.
-- Select and coordinate specialized AI models.
-- Execute tasks through controlled and authorized tools.
-- Independently evaluate execution results.
-- Learn from approved examples and user feedback.
-- Maintain persistent, user-controlled memory.
-- Operate locally whenever possible.
-- Adapt its behavior to individual user preferences.
-
-These are long-term objectives. Not all listed capabilities have been implemented yet.
+The project follows an offline-first philosophy while allowing controlled internet access when explicitly authorized.
 
 ---
 
 ## Core Principles
 
 ### 1. Offline-First
-NOVA should remain useful without an internet connection. Network access must be controlled by explicit user-configurable policies.
 
-### 2. Privacy and User Control
-Sensitive operations, personal data, microphone access, and system interactions must remain under user control.
+NOVA should prioritize local processing and operate without an internet connection whenever possible.
+
+Internet access must remain under user control.
+
+### 2. Privacy and Security
+
+User data, permissions, credentials, and personal information must be protected through security-focused architecture.
+
+Sensitive operations must require appropriate authorization.
 
 ### 3. Modular Architecture
-Components should have clearly defined responsibilities and interfaces, allowing independent development, testing, and replacement.
+
+Each major capability should be implemented as an independent, replaceable, and testable module.
 
 ### 4. Multi-Model Intelligence
-Different models should specialize in different tasks rather than relying on one model for every responsibility.
 
-### 5. Autonomous Planning
-NOVA should be capable of decomposing complex requests, coordinating execution, and handling dependencies between tasks.
+NOVA is intended to use specialized models for different responsibilities rather than relying on a single model for every task.
+
+### 5. Autonomous Task Planning
+
+NOVA should eventually be capable of decomposing complex requests into smaller tasks, selecting appropriate tools, and evaluating execution results.
 
 ### 6. Independent Quality Evaluation
-Execution results should be evaluated separately from the models responsible for producing them.
 
-### 7. Continuous Personalization
-NOVA should gradually adapt to user preferences while preserving transparency and control over stored information.
+A dedicated evaluation component should verify generated outputs and task execution results before presenting them to the user.
 
-### 8. Security by Design
-Security must be integrated into the architecture rather than added as an afterthought.
+### 7. Continuous Learning and Personalization
 
----
+NOVA should gradually adapt to user preferences and retain useful information through a structured memory system.
 
-## Language Support
+### 8. Cross-Platform Support
 
-The initial target languages are:
-
-- Persian
-- English
-- French
-- Spanish
-
-### Planned Language Pipeline
-
-The intended voice-processing architecture includes:
-
-1. Speech recognition.
-2. Language identification.
-3. Conversion into a unified internal processing language.
-4. Task understanding and execution.
-5. Response generation.
-6. Translation into the user's preferred language.
-7. Speech synthesis.
-
-English is planned as the central internal processing language.
-
-The multilingual voice pipeline is not yet implemented.
+The initial targets are Windows and Linux, with additional platforms considered for future development.
 
 ---
 
-## Architecture
+## Architecture Overview
 
-NOVA follows a **Modular Monolith** architecture with event-driven internal communication.
+NOVA is being developed using a modular monolithic architecture with event-driven internal communication.
 
-This approach provides clear component boundaries while avoiding the operational complexity of introducing distributed services too early.
+The intended architecture includes:
 
-### Planned Architectural Components
+- Central orchestration system
+- Specialized AI model runtime
+- Voice processing pipeline
+- Persistent memory infrastructure
+- Permission and security services
+- Tool execution engine
+- Independent quality evaluation
+- Desktop interface
+- Background wake-word service
 
-| Component | Responsibility |
+The architecture is designed to allow individual components to evolve without requiring major changes to unrelated modules.
+
+---
+
+## Development Progress
+
+### Completed: Phase 1 — Foundation and Infrastructure
+
+The initial project foundation and development infrastructure have been established.
+
+### Initial Implementation Completed: Phase 2 — Security Foundation
+
+The initial security architecture has been implemented.
+
+Further security integrations and advanced protections remain part of future development.
+
+### Completed: Phase 3 — Database and Infrastructure Expansion
+
+The database and persistence foundation has been implemented.
+
+Completed work includes:
+
+- PostgreSQL integration
+- SQLAlchemy database infrastructure
+- Database engine and session management
+- Application database configuration
+- Alembic migration infrastructure
+- Conversation data model
+- Message data model
+- Generic repository implementation
+- Conversation repository
+- Message repository
+- Database relationship management
+- Database migration creation and application
+- Automated database-related tests
+
+### Next: Phase 4 — AI Model Runtime
+
+This phase has not started.
+
+Its planned scope includes establishing the runtime infrastructure for local machine learning models, model loading, inference, lifecycle management, and resource-aware execution.
+
+No AI Model Runtime implementation is currently claimed as completed.
+
+---
+
+## Database Architecture
+
+NOVA uses PostgreSQL as its relational persistence layer.
+
+The database infrastructure is designed to provide reliable storage for conversations, messages, and future memory-related data.
+
+### Implemented Components
+
+| Component | Implementation |
 |---|---|
-| Core Orchestrator | Coordinates tasks and system components |
-| AI Model Runtime | Loads and manages AI models |
-| Model Factory | Creates and configures specialized models |
-| Voice Processing | Handles speech recognition and synthesis |
-| Language Processing | Detects, translates, and normalizes languages |
-| Memory System | Stores and retrieves relevant information |
-| Permission System | Controls access to protected resources |
-| Tool Execution Engine | Executes authorized operations |
-| Quality Evaluator | Independently evaluates results |
-| Learning Engine | Supports controlled model improvement |
-| Personalization Engine | Adapts behavior to user preferences |
-| Desktop Interface | Provides the graphical user experience |
+| Database Engine | SQLAlchemy |
+| Database | PostgreSQL |
+| Database Driver | Psycopg 3 |
+| Schema Migrations | Alembic |
+| Vector Extension | pgvector |
+| Session Management | DatabaseSessionManager |
+| ORM Base | Declarative SQLAlchemy Base |
+| Repository Pattern | Generic and model-specific repositories |
 
-### Architectural Separation
+### Current Data Models
 
-The following responsibilities are intended to remain logically independent:
+**Conversation**
 
-- Model training
-- Model inference
-- Task orchestration
-- Tool execution
-- Quality evaluation
-- Memory management
-- User personalization
+Represents a conversation and stores its associated metadata and state.
 
----
+**Message**
 
-## Security Architecture
+Represents an individual message belonging to a conversation.
 
-Security is a foundational requirement of NOVA.
+Supported message roles:
 
-The initial Security Foundation introduces the following components:
+- System
+- User
+- Assistant
+- Tool
 
-### Permission Management
+Messages are associated with conversations through a foreign key relationship with cascading deletion.
 
-- Explicit permission definitions.
-- Resource-specific and action-specific authorization.
-- Service-specific permission ownership.
-- Permission expiration.
-- Session permission management.
-- Permission revocation.
+### Repository Layer
 
-### Permission Policy Engine
+The database infrastructure follows the Repository Pattern.
 
-A centralized policy engine evaluates permission requests.
+Implemented repositories:
 
-The initial policy behavior includes:
+- `BaseRepository`
+- `ConversationRepository`
+- `MessageRepository`
 
-- Low-risk operations: allowed only when an appropriate permission exists.
-- Medium-risk operations: require an appropriate permission.
-- High-risk operations: always require explicit approval.
-- Critical-risk operations: always require explicit approval.
+The generic repository provides common database operations, while model-specific repositories implement specialized queries and operations.
 
-### Security Audit Logging
+### Database Migrations
 
-The initial audit subsystem records:
+The current migration history includes:
 
-- Requesting service identifiers.
-- Requested resources.
-- Requested actions.
-- Policy decisions.
-- Event timestamps.
+1. `98c51900641d` — Create conversations table.
+2. `c7337653c227` — Create messages table.
 
-### Threat Modeling
+The current database migration revision is:
 
-An initial threat model documents:
+`c7337653c227`
 
-- Protected assets.
-- Trust boundaries.
-- Potential threat actors.
-- Security risks.
-- Mitigation requirements.
-- Microphone and wake-word privacy requirements.
+### Important Distinction
 
-See:
-
-`docs/security/THREAT-MODEL.md`
-
-### Current Security Limitations
-
-The current implementation is an initial security foundation, not a production-ready security system.
-
-Future security work includes:
-
-- Trusted service identity and authentication.
-- Durable audit storage.
-- Audit integrity protection.
-- User approval workflows.
-- Stronger isolation for tool execution.
-- Secure model and dependency management.
+PostgreSQL and pgvector infrastructure have been established, but the complete Memory System and semantic retrieval pipeline have not yet been implemented.
 
 ---
 
@@ -244,11 +246,13 @@ These technologies are not necessarily integrated into the current runtime.
 
 ### Backend and Data Infrastructure
 
-| Technology | Intended Purpose |
+| Technology | Purpose |
 |---|---|
-| FastAPI | Internal API and backend services |
-| PostgreSQL | Persistent relational storage |
-| pgvector | Vector storage and semantic retrieval |
+| FastAPI | Planned internal API and backend services |
+| PostgreSQL | Relational persistence |
+| SQLAlchemy | ORM and database interaction |
+| Psycopg 3 | PostgreSQL driver |
+| pgvector | Vector storage extension |
 | Alembic | Database schema migrations |
 
 ### Desktop Application
@@ -264,7 +268,7 @@ These technologies are not necessarily integrated into the current runtime.
 
 ## Project Structure
 
-The current repository is organized as follows:
+The current repository includes the following major components:
 
 ```text
 NOVA/
@@ -274,11 +278,21 @@ NOVA/
 │   └── security/
 │       └── THREAT-MODEL.md
 │
+├── migrations/
+│   ├── versions/
+│   │   ├── 98c51900641d_create_conversations_table.py
+│   │   └── c7337653c227_create_messages_table.py
+│   ├── env.py
+│   └── script.py.mako
+│
 ├── src/
 │   └── nova/
 │       ├── core/
 │       ├── infrastructure/
 │       │   ├── configuration/
+│       │   ├── database/
+│       │   │   ├── models/
+│       │   │   └── repositories/
 │       │   └── logging/
 │       ├── security/
 │       │   ├── audit/
@@ -288,8 +302,11 @@ NOVA/
 │
 ├── tests/
 │   └── unit/
-│       └── security/
+│       └── infrastructure/
+│           └── database/
+│               └── repositories/
 │
+├── alembic.ini
 ├── .gitignore
 ├── pyproject.toml
 ├── README.md
@@ -307,6 +324,7 @@ The structure will evolve as additional architectural components are implemented
 - Python 3.12 or newer
 - uv
 - Git
+- PostgreSQL
 
 ### Installation
 
@@ -322,6 +340,36 @@ Install project dependencies:
 ```bash
 uv sync
 ```
+
+### Database Configuration
+
+Configure the database connection through the `DATABASE_URL` environment variable or the supported application settings.
+
+Database credentials must remain outside version control.
+
+Do not commit `.env` files or expose database credentials in logs, documentation, or source code.
+
+### Database Migrations
+
+Check the current migration revision:
+
+```bash
+uv run alembic current
+```
+
+Apply pending migrations:
+
+```bash
+uv run alembic upgrade head
+```
+
+Generate a new migration:
+
+```bash
+uv run alembic revision --autogenerate -m "describe your schema change"
+```
+
+Review autogenerated migrations before applying them.
 
 ### Run Tests
 
@@ -348,7 +396,7 @@ uv run ruff check .
 Run Mypy:
 
 ```bash
-uv run mypy src/nova
+uv run mypy
 ```
 
 ---
@@ -361,8 +409,8 @@ The project is developed incrementally, with an emphasis on architectural consis
 |---|---|---|
 | 1 | Foundation and Infrastructure | Completed |
 | 2 | Security Foundation | Initial implementation completed |
-| 3 | Database and Infrastructure Expansion | Next |
-| 4 | AI Model Runtime | Planned |
+| 3 | Database and Infrastructure Expansion | Completed |
+| 4 | AI Model Runtime | Not Started — Next |
 | 5 | Voice Processing | Planned |
 | 6 | Central Orchestration | Planned |
 | 7 | Memory System | Planned |
@@ -392,77 +440,7 @@ The following capabilities will be integrated into the appropriate architectural
 ## Current Project Status
 
 **Development Stage:** Early Development
+**Last Completed Phase:** Phase 3 — Database and Infrastructure Expansion
+**Next Phase:** Phase 4 — AI Model Runtime
 
-### Completed
-
-**Phase 1 — Foundation and Infrastructure**
-
-- Initial project structure.
-- Python development environment.
-- Dependency management.
-- Configuration management.
-- Logging infrastructure.
-- Automated unit testing.
-- Code quality tooling.
-- Initial architecture decision record.
-
-**Phase 2 — Security Foundation**
-
-- Initial threat model.
-- Permission data models.
-- Thread-safe permission manager.
-- Service-specific permission ownership.
-- Permission policy engine.
-- Security audit event models.
-- In-memory audit logger.
-- Automated security tests.
-
-### Latest Verified Quality Results
-
-At the latest recorded verification:
-
-| Metric | Result |
-|---|---:|
-| Total Tests | 51 |
-| Passed | 51 |
-| Failed | 0 |
-| Test Coverage | 97% |
-| Ruff | Passed |
-| Mypy | Passed |
-
-These results represent the state at the time of the latest verification and should be updated as the project evolves.
-
-### Current Limitations
-
-NOVA is still in its foundational development stage.
-
-The following major systems are not yet implemented:
-
-- Production AI model runtime.
-- Speech recognition and synthesis.
-- Central orchestration.
-- Persistent memory.
-- Tool execution engine.
-- Desktop interface.
-- Background wake-word service.
-- Cross-platform application distribution.
-
----
-
-## Architecture Decisions
-
-Important architectural decisions are documented separately to preserve their reasoning and history.
-
-Current records include:
-
-- `ADR-001` — Primary Machine Learning Framework.
-
-Future architectural decisions should be documented using the same ADR approach.
-
----
-
-## License
-
-NOVA is currently unlicensed.
-
-No open-source license has been selected yet.
+NOVA is currently at the end of its database infrastructure development stage. The next major milestone is the implementation of the AI Model Runtime.
